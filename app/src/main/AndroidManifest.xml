@@ -11,18 +11,19 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.RekapBK">
-
+        <activity
+            android:name=".InputPelanggaranActivity"
+            android:exported="false" />
         <!-- HALAMAN SPLASH SCREEN SEBAGAI HALAMAN PERTAMA -->
         <activity
             android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-        <!-- HALAMAN LAINNYA -->
+        </activity> <!-- HALAMAN LAINNYA -->
         <activity
             android:name=".LoginActivity"
             android:exported="false" />
@@ -43,13 +44,10 @@
             android:exported="false" />
         <activity
             android:name=".LapSiswaActivity"
-            android:exported="false" />
-
-        <!-- HALAMAN DASHBOARD (Tidak lagi memiliki intent-filter LAUNCHER) -->
+            android:exported="false" /> <!-- HALAMAN DASHBOARD (Tidak lagi memiliki intent-filter LAUNCHER) -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
     </application>
 
 </manifest>

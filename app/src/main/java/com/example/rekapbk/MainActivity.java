@@ -52,9 +52,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             startActivity(intentLogout);
         }
         else if (id == R.id.btnInputPelanggaran) {
-            Toast.makeText(this, "Membuka Input Pelanggaran", Toast.LENGTH_SHORT).show();
-            // Intent intent = new Intent(MainActivity.this, InputPelanggaranActivity.class);
-            // startActivity(intent);
+            Intent intent = new Intent(MainActivity.this, InputPelanggaranActivity.class);
+            startActivity(intent);
         }
         else if (id == R.id.menuLapSiswa) {
             Intent intent = new Intent(MainActivity.this, LapSiswaActivity.class);
