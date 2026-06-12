@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:layout_marginBottom="25dp">
+            android:layout_marginBottom="30dp">
             <ImageView
                 android:id="@+id/btnBack"
                 android:layout_width="24dp"
@@ -28,34 +28,46 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:text="Kelola Data Pelanggaran"
+                android:text="Input Pengajuan Kasus"
                 android:textColor="#333333"
                 android:textStyle="bold"
                 android:textSize="18sp" />
         </RelativeLayout>
 
-        <EditText android:id="@+id/etNamaSiswa" android:layout_width="match_parent" android:layout_height="50dp" android:hint="Nama Siswa" android:background="#F0F2F5" android:padding="15dp" android:layout_marginBottom="10dp"/>
-        <EditText android:id="@+id/etKelas" android:layout_width="match_parent" android:layout_height="50dp" android:hint="Kelas (Contoh: X IPA 1)" android:background="#F0F2F5" android:padding="15dp" android:layout_marginBottom="10dp"/>
-        <EditText android:id="@+id/etKasus" android:layout_width="match_parent" android:layout_height="80dp" android:hint="Jenis Kasus..." android:background="#F0F2F5" android:padding="15dp" android:gravity="top" android:layout_marginBottom="15dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nama Siswa" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etNamaSiswa" android:layout_width="match_parent" android:layout_height="50dp" android:background="#F0F2F5" android:hint="Masukkan nama lengkap" android:paddingHorizontal="15dp" android:layout_marginBottom="20dp"/>
 
-        <Button
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kelas" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etKelas" android:layout_width="match_parent" android:layout_height="50dp" android:background="#F0F2F5" android:hint="Contoh: X IPA 1" android:paddingHorizontal="15dp" android:layout_marginBottom="20dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jenis Pelanggaran" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etKasus" android:layout_width="match_parent" android:layout_height="80dp" android:background="#F0F2F5" android:hint="Jelaskan kasus pelanggaran..." android:gravity="top|start" android:padding="15dp" android:layout_marginBottom="20dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Poin Pelanggaran" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etPoin" android:layout_width="match_parent" android:layout_height="50dp" android:background="#F0F2F5" android:hint="Masukkan angka poin (Misal: 10)" android:inputType="number" android:paddingHorizontal="15dp" android:layout_marginBottom="20dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Status Penanganan" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+        <Spinner android:id="@+id/spinStatus" android:layout_width="match_parent" android:layout_height="50dp" android:background="#F0F2F5" android:paddingHorizontal="15dp" android:layout_marginBottom="40dp"/>
+
+        <androidx.cardview.widget.CardView
             android:id="@+id/btnSimpan"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:text="SIMPAN DATA"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="@color/blue_primary"
-            android:textStyle="bold"
-            android:layout_marginBottom="30dp"/>
-
-        <View android:layout_width="match_parent" android:layout_height="2dp" android:background="#EEEEEE" android:layout_marginBottom="15dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Data Pelanggaran Tersimpan:" android:textStyle="bold" android:textColor="#333333" android:layout_marginBottom="10dp"/>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvPelanggaran"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"/>
+            app:cardCornerRadius="25dp"
+            app:cardBackgroundColor="@color/blue_primary"
+            app:cardElevation="2dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="SIMPAN DATA"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:gravity="center"/>
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
 </ScrollView>

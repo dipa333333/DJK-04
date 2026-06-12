@@ -1,4 +1,4 @@
-package com.example.rekapbk; // Pastikan package ini sesuai dengan punyamu
+package com.example.rekapbk;
 
 import android.os.Bundle;
 import android.widget.ImageView;
@@ -12,6 +12,6 @@ public class ProfilBkActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profil_bk);
 
         ImageView btnBack = findViewById(R.id.btnBack);
-        btnBack.setOnClickListener(v -> finish()); // Kembali ke halaman sebelumnya
+        btnBack.setOnClickListener(v -> finish());
     }
 }

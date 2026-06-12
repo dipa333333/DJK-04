@@ -3,71 +3,42 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:id="@+id/main"
-    android:layout_marginBottom="12dp"
-    android:layout_marginHorizontal="4dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    android:clickable="true"
-    android:focusable="true"
-    android:foreground="?android:attr/selectableItemBackground">
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="@color/bg_card"
-        android:padding="15dp"
-        android:gravity="center_vertical">
+        android:orientation="vertical"
+        android:padding="15dp">
 
-        <!-- Icon User / Foto Profil Dummy -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            app:cardCornerRadius="25dp"
-            app:cardBackgroundColor="@color/blue_primary"
-            app:cardElevation="0dp">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:src="@android:drawable/ic_menu_myplaces"
-                app:tint="#FFFFFF" />
-        </androidx.cardview.widget.CardView>
-
-        <!-- Data Siswa -->
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/tvNamaSiswa"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="15dp">
+            android:text="Nama Siswa"
+            android:textColor="#333333"
+            android:textStyle="bold"
+            android:textSize="16sp" />
 
-            <TextView
-                android:id="@+id/tvNamaSiswa"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Nama Siswa"
-                android:textColor="#333333"
-                android:textStyle="bold"
-                android:textSize="16sp" />
+        <TextView
+            android:id="@+id/tvKelasSiswa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Kelas: X IPA 1"
+            android:textColor="@color/text_grey"
+            android:textSize="13sp" />
 
-            <TextView
-                android:id="@+id/tvKelasNis"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Kelas X IPA 1 • NIS: 12345"
-                android:textColor="@color/text_grey"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <!-- Tombol Panah Kanan / Detail -->
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@android:drawable/ic_media_play"
-            app:tint="@color/text_grey" />
+        <TextView
+            android:id="@+id/tvKasusSiswa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Kasus: Bolos"
+            android:textColor="#D32F2F"
+            android:textStyle="bold"
+            android:textSize="14sp" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

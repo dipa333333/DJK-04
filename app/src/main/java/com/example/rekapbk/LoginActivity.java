@@ -16,14 +16,11 @@ public class LoginActivity extends AppCompatActivity {
         CardView btnLogin = findViewById(R.id.btnLogin);
 
         btnLogin.setOnClickListener(v -> {
-            // Bebas ketik apapun langsung masuk
             Toast.makeText(LoginActivity.this, "Login Berhasil!", Toast.LENGTH_SHORT).show();
 
-            // Pindah ke Dashboard
             Intent intent = new Intent(LoginActivity.this, MainActivity.class);
             startActivity(intent);
 
-            // Menutup halaman login agar ketika di dashboard user klik 'back', tidak kembali ke login
             finish();
         });
     }

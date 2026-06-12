@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="12dp"
     app:cardCornerRadius="8dp"
     app:cardElevation="2dp"
     app:cardBackgroundColor="#F8F9FA">
@@ -15,7 +15,6 @@
         android:padding="15dp"
         android:gravity="center_vertical">
 
-        <!-- Info Teks -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -23,25 +22,25 @@
             android:orientation="vertical">
             <TextView android:id="@+id/tvNamaItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nama Siswa" android:textStyle="bold" android:textColor="#333333" android:textSize="16sp"/>
             <TextView android:id="@+id/tvKelasItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kelas" android:textColor="#555555" android:textSize="12sp" android:layout_marginBottom="4dp"/>
-            <TextView android:id="@+id/tvKasusItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kasus" android:textColor="#D32F2F" android:textSize="14sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvKasusItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kasus" android:textColor="#333333" android:textSize="14sp" />
+
+            <TextView android:id="@+id/tvStatusItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Baru" android:textSize="11sp" android:textStyle="bold" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:background="#0084FF"/>
         </LinearLayout>
 
-        <!-- Icon Edit & Delete -->
-        <ImageView
-            android:id="@+id/btnEditItem"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:src="@android:drawable/ic_menu_edit"
-            app:tint="@color/blue_primary"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:layout_marginEnd="15dp"/>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFE082"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:gravity="center"
+            android:layout_marginEnd="15dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="POIN" android:textSize="10sp" android:textColor="#F57C00" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvPoinItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10" android:textSize="16sp" android:textColor="#D32F2F" android:textStyle="bold"/>
+        </LinearLayout>
 
-        <ImageView
-            android:id="@+id/btnDeleteItem"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:src="@android:drawable/ic_menu_delete"
-            app:tint="#D32F2F"
-            android:background="?attr/selectableItemBackgroundBorderless"/>
+        <ImageView android:id="@+id/btnEditItem" android:layout_width="26dp" android:layout_height="26dp" android:src="@android:drawable/ic_menu_edit" app:tint="@color/blue_primary" android:background="?attr/selectableItemBackgroundBorderless" android:layout_marginEnd="10dp"/>
+        <ImageView android:id="@+id/btnDeleteItem" android:layout_width="26dp" android:layout_height="26dp" android:src="@android:drawable/ic_menu_delete" app:tint="#D32F2F" android:background="?attr/selectableItemBackgroundBorderless"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

@@ -1,7 +1,13 @@
-package com.example.rekapbk; // Ganti sesuai nama package kamu
+package com.example.rekapbk;
 
+import android.database.Cursor;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -10,36 +16,68 @@ import java.util.List;
 
 public class LapSiswaActivity extends AppCompatActivity {
 
-    private ImageView btnBack;
-    private RecyclerView rvSiswa;
-    private SiswaAdapter adapter;
-    private List<Siswa> listSiswa;
+    private DBHelper myDB;
+    private RecyclerView rvLapSiswa;
+    private List<Pelanggaran> listSiswa;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lap_siswa);
 
-        btnBack = findViewById(R.id.btnBack);
-        rvSiswa = findViewById(R.id.rvSiswa);
+        myDB = new DBHelper(this);
+        ImageView btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
 
-        // Aksi tombol back
-        btnBack.setOnClickListener(v -> {
-            finish(); // Menutup halaman ini dan kembali ke Dashboard
-        });
-
-        // Setup Data Dummy Siswa
+        rvLapSiswa = findViewById(R.id.rvLapSiswa);
+        rvLapSiswa.setLayoutManager(new LinearLayoutManager(this));
         listSiswa = new ArrayList<>();
-        listSiswa.add(new Siswa("Budi Santoso", "X IPA 1", "1001"));
-        listSiswa.add(new Siswa("Siti Aminah", "X IPS 2", "1002"));
-        listSiswa.add(new Siswa("Andi Darmawan", "XI IPA 3", "1003"));
-        listSiswa.add(new Siswa("Dewi Lestari", "XI BAHASA", "1004"));
-        listSiswa.add(new Siswa("Rizky Firdaus", "XII IPA 1", "1005"));
-        listSiswa.add(new Siswa("Ayu Wandira", "XII IPS 1", "1006"));
 
-        // Setup RecyclerView
-        rvSiswa.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new SiswaAdapter(listSiswa);
-        rvSiswa.setAdapter(adapter);
+        loadData();
+    }
+
+    private void loadData() {
+        listSiswa.clear();
+        Cursor cursor = myDB.getAllData();
+        if (cursor != null && cursor.getCount() > 0) {
+            while (cursor.moveToNext()) {
+                listSiswa.add(new Pelanggaran(
+                        cursor.getString(0), cursor.getString(1),
+                        cursor.getString(2), cursor.getString(3),
+                        cursor.getInt(4), cursor.getString(5)
+                ));
+            }
+        }
+        rvLapSiswa.setAdapter(new SiswaAdapter(listSiswa));
+    }
+
+    private class SiswaAdapter extends RecyclerView.Adapter<SiswaAdapter.ViewHolder> {
+        private List<Pelanggaran> data;
+        SiswaAdapter(List<Pelanggaran> data) { this.data = data; }
+
+        @NonNull @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_lap_siswa, parent, false);
+            return new ViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            Pelanggaran p = data.get(position);
+            holder.tvNama.setText(p.getNama());
+            holder.tvKelas.setText("Kelas: " + p.getKelas());
+            holder.tvKasus.setText("Kasus: " + p.getKasus());
+        }
+
+        @Override public int getItemCount() { return data.size(); }
+
+        class ViewHolder extends RecyclerView.ViewHolder {
+            TextView tvNama, tvKelas, tvKasus;
+            ViewHolder(View v) { super(v);
+                tvNama = v.findViewById(R.id.tvNamaSiswa);
+                tvKelas = v.findViewById(R.id.tvKelasSiswa);
+                tvKasus = v.findViewById(R.id.tvKasusSiswa);
+            }
+        }
     }
 }

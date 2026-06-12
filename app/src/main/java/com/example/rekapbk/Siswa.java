@@ -1,4 +1,4 @@
-package com.example.rekapbk; // Ganti sesuai nama package kamu
+package com.example.rekapbk;
 
 public class Siswa {
     private String nama;

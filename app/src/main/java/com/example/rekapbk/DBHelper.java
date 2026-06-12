@@ -1,4 +1,4 @@
-package com.example.rekapbk; // Sesuaikan dengan nama package kamu
+package com.example.rekapbk;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -9,14 +9,15 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DBHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "SimpelsDB.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 3;
 
-    // Nama Tabel dan Kolom
     private static final String TABLE_NAME = "tb_pelanggaran";
     private static final String COLUMN_ID = "id";
     private static final String COLUMN_NAMA = "nama_siswa";
     private static final String COLUMN_KELAS = "kelas";
     private static final String COLUMN_KASUS = "jenis_kasus";
+    private static final String COLUMN_POIN = "poin";
+    private static final String COLUMN_STATUS = "status";
 
     public DBHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -28,7 +29,9 @@ public class DBHelper extends SQLiteOpenHelper {
                 COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 COLUMN_NAMA + " TEXT, " +
                 COLUMN_KELAS + " TEXT, " +
-                COLUMN_KASUS + " TEXT)";
+                COLUMN_KASUS + " TEXT, " +
+                COLUMN_POIN + " INTEGER, " +
+                COLUMN_STATUS + " TEXT)"; // Ditambahkan ke tabel
         db.execSQL(createTable);
     }
 
@@ -38,39 +41,90 @@ public class DBHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // --- C: CREATE (Insert Data) ---
-    public boolean insertData(String nama, String kelas, String kasus) {
+    // --- CRUD DASAR ---
+
+    public boolean insertData(String nama, String kelas, String kasus, int poin, String status) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(COLUMN_NAMA, nama);
         contentValues.put(COLUMN_KELAS, kelas);
         contentValues.put(COLUMN_KASUS, kasus);
-
+        contentValues.put(COLUMN_POIN, poin);
+        contentValues.put(COLUMN_STATUS, status);
         long result = db.insert(TABLE_NAME, null, contentValues);
-        return result != -1; // Mengembalikan true jika berhasil, false jika gagal
+        return result != -1;
     }
 
-    // --- R: READ (Ambil Semua Data) ---
     public Cursor getAllData() {
-        SQLiteDatabase db = this.getWritableDatabase();
+        SQLiteDatabase db = this.getReadableDatabase();
         return db.rawQuery("SELECT * FROM " + TABLE_NAME + " ORDER BY " + COLUMN_ID + " DESC", null);
     }
 
-    // --- U: UPDATE (Edit Data) ---
-    public boolean updateData(String id, String nama, String kelas, String kasus) {
+    public boolean updateData(String id, String nama, String kelas, String kasus, int poin, String status) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues contentValues = new ContentValues();
         contentValues.put(COLUMN_NAMA, nama);
         contentValues.put(COLUMN_KELAS, kelas);
         contentValues.put(COLUMN_KASUS, kasus);
-
+        contentValues.put(COLUMN_POIN, poin);
+        contentValues.put(COLUMN_STATUS, status);
         db.update(TABLE_NAME, contentValues, "id = ?", new String[]{id});
         return true;
     }
 
-    // --- D: DELETE (Hapus Data) ---
     public Integer deleteData(String id) {
         SQLiteDatabase db = this.getWritableDatabase();
         return db.delete(TABLE_NAME, "id = ?", new String[]{id});
+    }
+
+    // --- FUNGSI KHUSUS DASHBOARD ---
+
+    public Cursor getLatestData(int limit) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_NAME + " ORDER BY " + COLUMN_ID + " DESC LIMIT " + limit, null);
+    }
+
+    public int getTotalKasus() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_NAME, null);
+        int count = 0;
+        if(cursor.moveToFirst()) count = cursor.getInt(0);
+        cursor.close();
+        return count;
+    }
+
+    public int getTotalSiswa() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(DISTINCT " + COLUMN_NAMA + ") FROM " + TABLE_NAME, null);
+        int count = 0;
+        if(cursor.moveToFirst()) count = cursor.getInt(0);
+        cursor.close();
+        return count;
+    }
+
+    public int getTotalPoin() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT SUM(" + COLUMN_POIN + ") FROM " + TABLE_NAME, null);
+        int sum = 0;
+        if(cursor.moveToFirst()) sum = cursor.getInt(0);
+        cursor.close();
+        return sum;
+    }
+
+    // --- FUNGSI KHUSUS STATUS UNTUK HALAMAN KASUS BK ---
+    public int getCountByStatus(String status) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_NAME + " WHERE " + COLUMN_STATUS + " = ?", new String[]{status});
+        int count = 0;
+        if(cursor.moveToFirst()) count = cursor.getInt(0);
+        cursor.close();
+        return count;
+    }
+
+    // --- FUNGSI KHUSUS LAPORAN KELAS ---
+
+    public Cursor getRekapKelas() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT " + COLUMN_KELAS + ", COUNT(" + COLUMN_ID + ") as jumlah_kasus FROM " + TABLE_NAME + " GROUP BY " + COLUMN_KELAS + " ORDER BY jumlah_kasus DESC", null);
     }
 }

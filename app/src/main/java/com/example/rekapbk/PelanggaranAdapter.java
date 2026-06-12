@@ -1,5 +1,6 @@
 package com.example.rekapbk;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,6 +38,17 @@ public class PelanggaranAdapter extends RecyclerView.Adapter<PelanggaranAdapter.
         holder.tvNama.setText(data.getNama());
         holder.tvKelas.setText("Kelas: " + data.getKelas());
         holder.tvKasus.setText("Kasus: " + data.getKasus());
+        holder.tvPoin.setText(String.valueOf(data.getPoin()));
+
+        String status = data.getStatus();
+        holder.tvStatus.setText(status);
+        if (status.equals("Baru")) {
+            holder.tvStatus.setBackgroundColor(Color.parseColor("#0084FF"));
+        } else if (status.equals("Diproses")) {
+            holder.tvStatus.setBackgroundColor(Color.parseColor("#F57C00"));
+        } else if (status.equals("Selesai")) {
+            holder.tvStatus.setBackgroundColor(Color.parseColor("#4CAF50"));
+        }
 
         holder.btnEdit.setOnClickListener(v -> listener.onEdit(data));
         holder.btnDelete.setOnClickListener(v -> listener.onDelete(data.getId()));
@@ -48,7 +60,7 @@ public class PelanggaranAdapter extends RecyclerView.Adapter<PelanggaranAdapter.
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvNama, tvKelas, tvKasus;
+        TextView tvNama, tvKelas, tvKasus, tvPoin, tvStatus;
         ImageView btnEdit, btnDelete;
 
         public ViewHolder(@NonNull View itemView) {
@@ -56,6 +68,8 @@ public class PelanggaranAdapter extends RecyclerView.Adapter<PelanggaranAdapter.
             tvNama = itemView.findViewById(R.id.tvNamaItem);
             tvKelas = itemView.findViewById(R.id.tvKelasItem);
             tvKasus = itemView.findViewById(R.id.tvKasusItem);
+            tvPoin = itemView.findViewById(R.id.tvPoinItem);
+            tvStatus = itemView.findViewById(R.id.tvStatusItem);
             btnEdit = itemView.findViewById(R.id.btnEditItem);
             btnDelete = itemView.findViewById(R.id.btnDeleteItem);
         }

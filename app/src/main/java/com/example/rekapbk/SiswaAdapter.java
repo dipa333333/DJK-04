@@ -1,4 +1,4 @@
-package com.example.rekapbk; // Ganti sesuai nama package kamu
+package com.example.rekapbk;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,9 +11,9 @@ import java.util.List;
 
 public class SiswaAdapter extends RecyclerView.Adapter<SiswaAdapter.SiswaViewHolder> {
 
-    private List<Siswa> listSiswa;
+    private List<Pelanggaran> listSiswa;
 
-    public SiswaAdapter(List<Siswa> listSiswa) {
+    public SiswaAdapter(List<Pelanggaran> listSiswa) {
         this.listSiswa = listSiswa;
     }
 
@@ -26,11 +26,12 @@ public class SiswaAdapter extends RecyclerView.Adapter<SiswaAdapter.SiswaViewHol
 
     @Override
     public void onBindViewHolder(@NonNull SiswaViewHolder holder, int position) {
-        Siswa siswa = listSiswa.get(position);
+        Pelanggaran siswa = listSiswa.get(position);
         holder.tvNamaSiswa.setText(siswa.getNama());
-        holder.tvKelasNis.setText(siswa.getKelas() + " • NIS: " + siswa.getNis());
+        // Sesuaikan dengan data yang ada di class Pelanggaran
+        holder.tvKelasSiswa.setText("Kelas: " + siswa.getKelas());
+        holder.tvKasusSiswa.setText("Kasus: " + siswa.getKasus());
 
-        // Aksi ketika salah satu kotak siswa diklik
         holder.itemView.setOnClickListener(v -> {
             Toast.makeText(v.getContext(), "Detail: " + siswa.getNama(), Toast.LENGTH_SHORT).show();
         });
@@ -42,12 +43,13 @@ public class SiswaAdapter extends RecyclerView.Adapter<SiswaAdapter.SiswaViewHol
     }
 
     public static class SiswaViewHolder extends RecyclerView.ViewHolder {
-        TextView tvNamaSiswa, tvKelasNis;
+        TextView tvNamaSiswa, tvKelasSiswa, tvKasusSiswa;
 
         public SiswaViewHolder(@NonNull View itemView) {
             super(itemView);
             tvNamaSiswa = itemView.findViewById(R.id.tvNamaSiswa);
-            tvKelasNis = itemView.findViewById(R.id.tvKelasNis);
+            tvKelasSiswa = itemView.findViewById(R.id.tvKelasSiswa);
+            tvKasusSiswa = itemView.findViewById(R.id.tvKasusSiswa);
         }
     }
 }
